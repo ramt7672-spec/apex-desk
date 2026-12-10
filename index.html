@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apex Desk — Live Market & Demo Execution Terminal</title>
+  <title>Apex Desk — Free Real Market & Demo Terminal</title>
   <style>
     :root[data-theme="dark"] {
       --bg: #070a10;
@@ -59,10 +59,9 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Membership Gate Screen */
+    /* Gate Screen */
     .gate-screen {
       position: fixed;
       inset: 0;
@@ -142,8 +141,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .user-chip:hover { border-color: var(--accent); background: var(--surface-3); }
-
     .user-avatar {
       width: 24px;
       height: 24px;
@@ -166,16 +163,13 @@
       border-radius: 8px;
       padding: 3px 6px 3px 10px;
     }
-    .ticker-pill:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-
     .ticker-input {
-      width: 140px;
+      width: 145px;
       background: transparent;
       border: none;
       color: var(--strong);
       font-weight: 800;
       font-size: 12px;
-      letter-spacing: 0.3px;
       text-transform: uppercase;
       outline: none;
     }
@@ -202,11 +196,6 @@
       cursor: pointer;
       outline: none;
       white-space: nowrap;
-    }
-    .ctrl-select:hover, .ctrl-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--strong);
-      background: var(--surface-3);
     }
 
     .trade-toggle {
@@ -245,7 +234,7 @@
       min-height: 0;
     }
     .workspace.has-panel {
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 355px;
     }
 
     .chart-shell {
@@ -261,13 +250,35 @@
       box-shadow: var(--shadow);
     }
 
-    /* Trade Entry Marker Bar & Floating Badge on Chart Screen */
+    .chart-top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .feed-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
     .trade-markers-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
-      background: var(--surface-2);
+      padding: 5px 12px;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
       scrollbar-width: none;
@@ -279,50 +290,60 @@
     .marker-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
       white-space: nowrap;
-      border: 1px solid transparent;
     }
     .marker-badge.buy {
       background: rgba(16, 185, 129, 0.16);
       color: #34d399;
-      border-color: rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
     .marker-badge.sell {
       background: rgba(239, 68, 68, 0.16);
       color: #f87171;
-      border-color: rgba(239, 68, 68, 0.35);
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
     .chart-stage {
       position: relative;
       flex: 1;
       min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
 
-    .chart-entry-toast {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 25;
-      pointer-events: none;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: 800;
-      box-shadow: var(--shadow);
+    #fastChartCanvas {
+      width: 100%;
+      flex: 1;
+      min-height: 230px;
+      display: block;
     }
-    .chart-entry-toast.show { display: flex; }
-    .chart-entry-toast.buy { background: var(--buy); color: #fff; }
-    .chart-entry-toast.sell { background: var(--sell); color: #fff; }
 
-    #tv_widget_mount { width: 100%; height: 100%; }
+    .option-chain-panel {
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      max-height: 185px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .oc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 5px;
+    }
+    .oc-table th, .oc-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .oc-table th { color: var(--muted); font-weight: 700; }
 
     .order-dock {
       background: var(--surface);
@@ -386,7 +407,6 @@
       outline: none;
       font-variant-numeric: tabular-nums;
     }
-    .field-input:focus { border-color: var(--accent); }
 
     .order-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
     .btn-buy, .btn-sell, .btn-primary {
@@ -399,11 +419,8 @@
       cursor: pointer;
     }
     .btn-buy { background: var(--buy); }
-    .btn-buy:hover { background: var(--buy-hover); }
     .btn-sell { background: var(--sell); }
-    .btn-sell:hover { background: var(--sell-hover); }
     .btn-primary { background: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); }
 
     .btn-ghost {
       background: var(--surface);
@@ -415,7 +432,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--strong); }
 
     .pos-card {
       background: var(--surface);
@@ -428,30 +444,6 @@
       gap: 4px;
       font-variant-numeric: tabular-nums;
     }
-
-    .oc-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 10.5px;
-      font-variant-numeric: tabular-nums;
-    }
-    .oc-table th, .oc-table td {
-      padding: 4px 3px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-    .oc-table th { color: var(--muted); font-weight: 700; }
-    .oc-btn {
-      background: var(--surface-2);
-      color: var(--strong);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 2px 5px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .oc-btn:hover { border-color: var(--accent); }
 
     .modal-overlay {
       display: none;
@@ -525,7 +517,7 @@
     @media (max-width: 860px) {
       body { height: auto; overflow: auto; }
       .workspace, .workspace.has-panel { grid-template-columns: 1fr; }
-      .chart-shell { height: 65vh; min-height: 400px; }
+      .chart-shell { min-height: 520px; }
       .plan-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -536,82 +528,74 @@
     <div class="gate-card">
       <div>
         <div class="gate-title">Apex Desk — Member Access</div>
-        <div class="gate-sub">Select a membership plan to enter the live market &amp; demo trading terminal.</div>
+        <div class="gate-sub">Free Public Market Feeds (Binance Live + Yahoo Delayed Indian Market) • Demo Paper Trading.</div>
       </div>
 
       <div class="plan-grid">
-        <div class="plan-box selected" data-plan="Monthly Member ($9/mo)" onclick="choosePlan(this, 'Monthly Member ($9/mo)')">
+        <div class="plan-box selected" data-plan="Monthly Member" onclick="choosePlan(this, 'Monthly Member')">
           <strong style="color:var(--strong);">Monthly Member</strong>
-          <div class="plan-price">$9 <span style="font-size:11px; color:var(--muted);">/ month</span></div>
-          <div style="font-size:11px; color:var(--muted);">Full charts, demo wallet, SL/TP &amp; CSV report</div>
+          <div class="plan-price">Full Terminal</div>
+          <div style="font-size:11px; color:var(--muted);">Real candles, SL/TP, trade markers &amp; option chain</div>
         </div>
-        <div class="plan-box" data-plan="Quarterly Pro ($24/qtr)" onclick="choosePlan(this, 'Quarterly Pro ($24/qtr)')">
+        <div class="plan-box" data-plan="Quarterly Pro" onclick="choosePlan(this, 'Quarterly Pro')">
           <strong style="color:var(--strong);">Quarterly Pro</strong>
-          <div class="plan-price">$24 <span style="font-size:11px; color:var(--muted);">/ 3 months</span></div>
-          <div style="font-size:11px; color:var(--muted);">All terminal tools + direct support access</div>
+          <div class="plan-price">Extended Access</div>
+          <div style="font-size:11px; color:var(--muted);">All terminal tools + CSV reports</div>
         </div>
       </div>
 
-      <button class="btn-buy" id="continueMemberBtn">Continue with Selected Membership</button>
+      <button class="btn-buy" id="continueMemberBtn">Continue to Terminal</button>
     </div>
   </div>
 
   <!-- TOP BAR -->
   <header class="topbar">
     <div class="tb-left">
-      <button class="user-chip" id="loginBtn" title="Profile & Login">
+      <button class="user-chip" id="loginBtn" title="Profile & Name">
         <span class="user-avatar" id="avatarLetter">T</span>
         <span id="traderNameLabel">Trader</span>
       </button>
 
       <div class="ticker-pill">
-        <input id="symInput" class="ticker-input" value="BINANCE:BTCUSDT" title="Enter symbol (e.g. NSE:NIFTY, NASDAQ:AAPL, BINANCE:BTCUSDT)" />
+        <input id="symInput" class="ticker-input" value="BINANCE:BTCUSDT" title="Enter symbol (e.g. BINANCE:BTCUSDT, NSE:NIFTY, NSE:BANKNIFTY)" />
         <button class="go-btn" id="loadSymBtn">Load</button>
       </div>
 
-      <select id="presetSel" class="ctrl-select" title="Global Markets">
-        <option value="">Global Markets...</option>
-        <optgroup label="India">
-          <option value="BSE:SENSEX">BSE:SENSEX</option>
-          <option value="NSE:NIFTY">NSE:NIFTY</option>
-          <option value="NSE:BANKNIFTY">NSE:BANKNIFTY</option>
-          <option value="NSE:RELIANCE">NSE:RELIANCE</option>
-          <option value="NSE:HDFCBANK">NSE:HDFCBANK</option>
-          <option value="NSE:TCS">NSE:TCS</option>
-        </optgroup>
-        <optgroup label="US Stocks">
-          <option value="NASDAQ:AAPL">NASDAQ:AAPL</option>
-          <option value="NASDAQ:NVDA">NASDAQ:NVDA</option>
-          <option value="NASDAQ:MSFT">NASDAQ:MSFT</option>
-          <option value="NASDAQ:TSLA">NASDAQ:TSLA</option>
-          <option value="NYSE:JPM">NYSE:JPM</option>
-        </optgroup>
-        <optgroup label="Europe & Asia">
-          <option value="XETR:SAP">XETR:SAP (Germany)</option>
-          <option value="EURONEXT:MC">EURONEXT:MC (France)</option>
-          <option value="TSE:7203">TSE:7203 Toyota (Japan)</option>
-          <option value="HKEX:00700">HKEX:00700 Tencent (HK)</option>
-        </optgroup>
-        <optgroup label="Forex & Crypto">
-          <option value="FX:USDINR">FX:USDINR</option>
-          <option value="FX:EURUSD">FX:EURUSD</option>
-          <option value="BINANCE:BTCUSDT">BINANCE:BTCUSDT</option>
+      <select id="presetSel" class="ctrl-select" title="Free Real Markets">
+        <option value="">Select Market...</option>
+        <optgroup label="Crypto — Free Live (Binance)">
+          <option value="BINANCE:BTCUSDT" selected>BINANCE:BTCUSDT</option>
           <option value="BINANCE:ETHUSDT">BINANCE:ETHUSDT</option>
           <option value="BINANCE:SOLUSDT">BINANCE:SOLUSDT</option>
+          <option value="BINANCE:BNBUSDT">BINANCE:BNBUSDT</option>
+          <option value="BINANCE:XRPUSDT">BINANCE:XRPUSDT</option>
+        </optgroup>
+        <optgroup label="India — Free Delayed (Yahoo)">
+          <option value="NSE:NIFTY">NSE:NIFTY</option>
+          <option value="NSE:BANKNIFTY">NSE:BANKNIFTY</option>
+          <option value="BSE:SENSEX">BSE:SENSEX</option>
+          <option value="NSE:RELIANCE">NSE:RELIANCE</option>
+          <option value="NSE:TCS">NSE:TCS</option>
+          <option value="NSE:HDFCBANK">NSE:HDFCBANK</option>
+        </optgroup>
+        <optgroup label="Forex & US — Free Delayed">
+          <option value="FX:USDINR">FX:USDINR</option>
+          <option value="FX:EURUSD">FX:EURUSD</option>
+          <option value="NASDAQ:AAPL">NASDAQ:AAPL</option>
+          <option value="NASDAQ:NVDA">NASDAQ:NVDA</option>
         </optgroup>
       </select>
 
-      <select id="currencySel" class="ctrl-select" title="Demo Balance Currency">
+      <select id="currencySel" class="ctrl-select" title="Balance Currency">
+        <option value="INR|₹|84.5" selected>INR (₹)</option>
         <option value="USD|$|1">USD ($)</option>
-        <option value="INR|₹|84.5">INR (₹)</option>
         <option value="EUR|€|0.92">EUR (€)</option>
         <option value="GBP|£|0.79">GBP (£)</option>
-        <option value="JPY|¥|154">JPY (¥)</option>
       </select>
     </div>
 
     <div class="tb-right">
-      <button class="ctrl-btn" id="hubOpenBtn" title="Membership, Settings, Report, Contact & Bug Report">⚙ Menu</button>
+      <button class="ctrl-btn" id="hubOpenBtn">⚙ Menu</button>
       <button class="ctrl-btn" id="fsBtn" title="Fullscreen">⛶</button>
       <button class="trade-toggle active" id="tradeDrawerBtn">Trade</button>
       <button class="pro-pill" id="proInfoBtn">Member</button>
@@ -620,17 +604,48 @@
 
   <main class="workspace has-panel" id="workspaceGrid">
     <section class="chart-shell">
-      <!-- Trade Entry Markers Bar ("Yahan Trade Liya Gaya Hai" markers) -->
+      <div class="chart-top-strip">
+        <div>
+          <strong id="chartTitleSym" style="color:var(--strong);">BINANCE:BTCUSDT</strong>
+          <span style="margin-left:8px;">LTP: <strong id="chartTopLtp" style="color:var(--accent);">--</strong></span>
+          <span id="feedStatusBadge" class="feed-badge" style="margin-left:8px;">Connecting Free API...</span>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-ghost" id="toggleChartModeBtn">Candle / Line</button>
+          <button class="btn-ghost" id="refreshDataBtn">Refresh</button>
+        </div>
+      </div>
+
+      <!-- Trade Entry Markers Bar ("Yahan Trade Liya Gaya Hai") -->
       <div class="trade-markers-bar" id="tradeMarkersBar">
-        <span style="color:var(--muted); font-weight:700;">Chart Trade Markers:</span>
+        <span style="color:var(--muted); font-weight:700;">Trade Markers:</span>
         <span id="tradeMarkersList" style="display:flex; gap:6px; align-items:center;">
-          <span style="color:var(--muted);">No trade placed yet on screen</span>
+          <span style="color:var(--muted);">No trade placed yet</span>
         </span>
       </div>
 
       <div class="chart-stage">
-        <div class="chart-entry-toast" id="chartEntryToast"></div>
-        <div id="tv_widget_mount"></div>
+        <canvas id="fastChartCanvas" width="900" height="360"></canvas>
+
+        <!-- Spot-Linked Option Chain Ladder -->
+        <div class="option-chain-panel" id="optionChainPanel">
+          <div class="card-top">
+            <strong style="color:var(--strong); font-size:12px;">Option Chain Strike Ladder (<span id="ocSymbolLabel">BINANCE:BTCUSDT</span>)</strong>
+            <span style="font-size:10.5px; color:var(--muted);">Calculated from Real Spot Price</span>
+          </div>
+          <table class="oc-table">
+            <thead>
+              <tr>
+                <th>Side</th>
+                <th>Call Est.</th>
+                <th>Strike</th>
+                <th>Put Est.</th>
+                <th>Moneyness</th>
+              </tr>
+            </thead>
+            <tbody id="optionChainBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -638,14 +653,14 @@
       <div class="panel-card">
         <div class="card-top">
           <span class="card-heading">Demo Wallet</span>
-          <span class="bal-highlight" id="balBadge">$10,000.00</span>
+          <span class="bal-highlight" id="balBadge">₹8,45,000.00</span>
         </div>
 
         <div class="acct-mini-grid">
-          <div><span style="color:var(--muted);">Equity:</span> <strong id="eqBadge">$10,000.00</strong></div>
-          <div><span style="color:var(--muted);">Open P&amp;L:</span> <strong id="unrealBadge">$0.00</strong></div>
-          <div><span style="color:var(--muted);">Used Margin:</span> <strong id="usedMarginBadge">$0.00</strong></div>
-          <div><span style="color:var(--muted);">Realized:</span> <strong id="realizedBadge">$0.00</strong></div>
+          <div><span style="color:var(--muted);">Equity:</span> <strong id="eqBadge">--</strong></div>
+          <div><span style="color:var(--muted);">Open P&amp;L:</span> <strong id="unrealBadge">--</strong></div>
+          <div><span style="color:var(--muted);">Used Margin:</span> <strong id="usedMarginBadge">--</strong></div>
+          <div><span style="color:var(--muted);">Realized:</span> <strong id="realizedBadge">--</strong></div>
         </div>
 
         <div class="card-top" style="font-size:11px; color:var(--muted);">
@@ -655,7 +670,7 @@
 
         <div class="two-inputs">
           <div>
-            <label class="field-label">Margin / Amount (USD)</label>
+            <label class="field-label">Margin / Amount (USD base)</label>
             <input id="tradeMargin" class="field-input" type="number" value="500" min="10" step="10" />
           </div>
           <div>
@@ -696,40 +711,10 @@
 
       <div class="panel-card">
         <div class="card-top">
-          <span class="card-heading">Option Chain Snapshot (Demo)</span>
-          <span style="font-size:10px; color:var(--muted);">Click LTP</span>
-        </div>
-        <div style="max-height:140px; overflow-y:auto;">
-          <table class="oc-table">
-            <thead>
-              <tr>
-                <th>CE OI</th>
-                <th>CE</th>
-                <th>Strike</th>
-                <th>PE</th>
-                <th>PE OI</th>
-              </tr>
-            </thead>
-            <tbody id="optionChainBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="panel-card">
-        <span class="card-heading">Price Alert</span>
-        <div class="two-inputs">
-          <input id="alertPriceInp" class="field-input" type="number" step="any" placeholder="Target price..." />
-          <button class="btn-ghost" id="saveAlertBtn">Add Alert</button>
-        </div>
-        <div id="alertListBox" style="font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:4px;"></div>
-      </div>
-
-      <div class="panel-card">
-        <div class="card-top">
           <span class="card-heading">Closed History</span>
           <button class="btn-ghost" id="resetLogBtn" style="padding:2px 7px;">Reset All</button>
         </div>
-        <div id="tradeLogBox" style="display:flex; flex-direction:column; gap:5px; max-height:135px; overflow-y:auto;"></div>
+        <div id="tradeLogBox" style="display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto;"></div>
       </div>
     </aside>
   </main>
@@ -743,22 +728,13 @@
       </div>
 
       <div class="tab-strip" id="hubTabs">
-        <button class="tab-btn active" data-mpane="paneMember">Membership</button>
-        <button class="tab-btn" data-mpane="paneSettings">Settings</button>
+        <button class="tab-btn active" data-mpane="paneSettings">Settings</button>
         <button class="tab-btn" data-mpane="paneReport">Report</button>
-        <button class="tab-btn" data-mpane="paneContact">Contact / Bug Report</button>
-      </div>
-
-      <!-- Membership -->
-      <div id="paneMember" class="tab-pane active">
-        <div class="panel-card">
-          <div class="row-space"><span>Active Plan:</span><strong id="activePlanText" style="color:var(--buy);">Monthly Member ($9/mo)</strong></div>
-          <button class="btn-ghost" id="reopenGateBtn" style="align-self:flex-start; margin-top:4px;">Change Membership Plan</button>
-        </div>
+        <button class="tab-btn" data-mpane="paneMember">Membership</button>
       </div>
 
       <!-- Settings -->
-      <div id="paneSettings" class="tab-pane">
+      <div id="paneSettings" class="tab-pane active">
         <div class="panel-card">
           <div class="row-space">
             <span>Workspace Theme</span>
@@ -768,17 +744,16 @@
             </select>
           </div>
           <div class="row-space">
-            <span>Demo Balance Currency</span>
+            <span>Balance Currency</span>
             <select id="modalCurrSel" class="ctrl-select">
-              <option value="USD|$|1">USD ($)</option>
               <option value="INR|₹|84.5">INR (₹)</option>
+              <option value="USD|$|1">USD ($)</option>
               <option value="EUR|€|0.92">EUR (€)</option>
               <option value="GBP|£|0.79">GBP (£)</option>
-              <option value="JPY|¥|154">JPY (¥)</option>
             </select>
           </div>
           <div class="row-space">
-            <span>Reset Demo Balance ($10,000 base)</span>
+            <span>Reset Demo Wallet ($10,000 base)</span>
             <button class="btn-ghost" id="modalResetBalBtn">Reset Balance</button>
           </div>
         </div>
@@ -787,90 +762,81 @@
       <!-- Report -->
       <div id="paneReport" class="tab-pane">
         <div class="panel-card">
-          <span class="card-heading">Performance &amp; Trade Report</span>
+          <span class="card-heading">Performance Report</span>
           <div class="row-space"><span>Trader:</span><strong id="repTrader">Trader</strong></div>
           <div class="row-space"><span>Closed Trades:</span><strong id="repCount">0</strong></div>
           <div class="row-space"><span>Win Rate:</span><strong id="repWinRate">0.0%</strong></div>
-          <div class="row-space"><span>Net Realized P&amp;L:</span><strong id="repNetPnl">$0.00</strong></div>
-          <div class="row-space"><span>Available Cash:</span><strong id="repBal">$10,000.00</strong></div>
+          <div class="row-space"><span>Net Realized P&amp;L:</span><strong id="repNetPnl">--</strong></div>
           <button class="btn-ghost" id="downloadReportCsvBtn" style="align-self:flex-start; margin-top:4px;">Download CSV Report</button>
         </div>
       </div>
 
-      <!-- Contact & Bug Report -->
-      <div id="paneContact" class="tab-pane">
+      <!-- Membership -->
+      <div id="paneMember" class="tab-pane">
         <div class="panel-card">
-          <span class="card-heading">Creator Contact Channels</span>
-          <div style="font-size:11.5px; color:var(--muted);">
-            Direct Social / Support: <strong style="color:var(--strong);">instagram.com/ram56170</strong> • Storefront: <strong style="color:var(--strong);">rtools.gumroad.com</strong>
-          </div>
+          <div class="row-space"><span>Active Plan:</span><strong id="activePlanText" style="color:var(--buy);">Monthly Member</strong></div>
+          <button class="btn-ghost" id="reopenGateBtn" style="align-self:flex-start; margin-top:4px;">Change Plan</button>
         </div>
-
-        <form id="bugReportForm" class="panel-card">
-          <span class="card-heading">Report a Bug or Contact Owner</span>
-          <select id="bugCategory" class="field-input">
-            <option value="Bug / Glitches">Bug / Chart or Order Issue</option>
-            <option value="Membership / Payment">Membership or Payment Question</option>
-            <option value="Feature Request">Feature Suggestion</option>
-          </select>
-          <input id="bugUserContact" class="field-input" placeholder="Your email or handle (optional, for reply)" />
-          <textarea id="bugDesc" class="field-input" rows="3" placeholder="Describe the bug or message clearly..." required></textarea>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="submit" class="btn-primary">Log Bug / Message</button>
-            <button type="button" class="btn-ghost" id="copyBugTextBtn">Copy Formatted Message</button>
-          </div>
-          <div id="bugStatusMsg" style="color:var(--buy); font-size:11px;"></div>
-        </form>
-
-        <div id="bugHistoryBox" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
     </div>
   </div>
 
   <div class="toast-msg" id="toastEl"></div>
 
-  <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    const STATE_KEY = "apex_desk_member_noupromo_v5";
+    const STATE_KEY = "apex_desk_free_real_v2";
 
-    const DEFAULT_PRICES = {
-      "BINANCE:BTCUSDT": 92400,
-      "BINANCE:ETHUSDT": 3280,
-      "BINANCE:SOLUSDT": 188,
-      "BSE:SENSEX": 81020,
-      "NSE:NIFTY": 24540,
-      "NSE:BANKNIFTY": 52400,
-      "NSE:RELIANCE": 1296,
-      "NSE:HDFCBANK": 1742,
-      "NSE:TCS": 4120,
-      "NASDAQ:AAPL": 235.10,
-      "NASDAQ:NVDA": 139.40,
-      "NASDAQ:MSFT": 428.50,
-      "NASDAQ:TSLA": 348.00,
-      "NYSE:JPM": 244.00,
+    // Map Apex Desk symbols to Yahoo Finance free tickers for delayed real Indian/Global data
+    const YAHOO_MAP = {
+      "NSE:NIFTY": "^NSEI",
+      "NSE:BANKNIFTY": "^NSEBANK",
+      "BSE:SENSEX": "^BSESN",
+      "NSE:RELIANCE": "RELIANCE.NS",
+      "NSE:TCS": "TCS.NS",
+      "NSE:HDFCBANK": "HDFCBANK.NS",
+      "FX:USDINR": "USDINR=X",
+      "FX:EURUSD": "EURUSD=X",
+      "NASDAQ:AAPL": "AAPL",
+      "NASDAQ:NVDA": "NVDA"
+    };
+
+    const FALLBACK_PRICES = {
+      "BINANCE:BTCUSDT": 92400.00,
+      "BINANCE:ETHUSDT": 3280.00,
+      "BINANCE:SOLUSDT": 188.00,
+      "BINANCE:BNBUSDT": 645.00,
+      "BINANCE:XRPUSDT": 2.35,
+      "NSE:NIFTY": 24540.00,
+      "NSE:BANKNIFTY": 52400.00,
+      "BSE:SENSEX": 81020.00,
+      "NSE:RELIANCE": 1296.00,
+      "NSE:TCS": 4120.00,
+      "NSE:HDFCBANK": 1742.00,
       "FX:USDINR": 84.52,
-      "FX:EURUSD": 1.0845
+      "FX:EURUSD": 1.0845,
+      "NASDAQ:AAPL": 235.10,
+      "NASDAQ:NVDA": 139.40
     };
 
     let state = {
       unlocked: false,
-      plan: "Monthly Member ($9/mo)",
+      plan: "Monthly Member",
       traderName: "Trader",
       symbol: "BINANCE:BTCUSDT",
-      interval: "1",
+      chartMode: "candle",
       theme: "dark",
-      currency: { code: "USD", sym: "$", rate: 1 },
+      currency: { code: "INR", sym: "₹", rate: 84.5 },
       cash: 10000,
       realizedPnl: 0,
       openPositions: [],
       closedTrades: [],
-      tradeMarkers: [],
-      alerts: [],
-      bugReports: []
+      tradeMarkers: []
     };
 
-    let livePrices = { ...DEFAULT_PRICES };
-    let priceWs = null;
+    let livePrices = { ...FALLBACK_PRICES };
+    let candlesBySym = {};
+    let activeWs = null;
+    let feedBadgeText = "Loading Free Feed...";
 
     function save() {
       try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -891,6 +857,38 @@
       } catch (e) {}
     }
 
+    function ensurePrice(sym) {
+      if (livePrices[sym] == null) livePrices[sym] = sym.startsWith("FX:") ? 1.1 : 1000;
+      return livePrices[sym];
+    }
+
+    function ensureCandles(sym) {
+      if (!candlesBySym[sym]) {
+        const p = ensurePrice(sym);
+        candlesBySym[sym] = [{ open: p, high: p, low: p, close: p, marker: null }];
+      }
+      return candlesBySym[sym];
+    }
+
+    function fmtMoney(usdAmt) {
+      const val = usdAmt * state.currency.rate;
+      const sign = val < 0 ? "-" : "";
+      return `${sign}${state.currency.sym}${Math.abs(val).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function fmtPx(sym, val) {
+      const dec = sym.startsWith("FX:") || val < 10 ? 4 : 2;
+      return Number(val).toFixed(dec);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
     function choosePlan(el, planName) {
       document.querySelectorAll(".plan-box").forEach(b => b.classList.remove("selected"));
       el.classList.add("selected");
@@ -903,76 +901,153 @@
       document.getElementById("activePlanText").textContent = state.plan;
     }
 
-    function fmtMoney(usdAmt) {
-      const val = usdAmt * state.currency.rate;
-      const sign = val < 0 ? "-" : "";
-      return `${sign}${state.currency.sym}${Math.abs(val).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    function closeActiveSocket() {
+      if (activeWs) {
+        try { activeWs.close(); } catch (e) {}
+        activeWs = null;
+      }
     }
 
-    function fmtPx(sym, val) {
-      const dec = sym.startsWith("FX:") ? 4 : 2;
-      return Number(val).toFixed(dec);
-    }
+    // 1. FREE BINANCE REAL KLINES + LIVE WEBSOCKET
+    async function loadBinanceFreeReal(sym) {
+      closeActiveSocket();
+      const pair = sym.replace("BINANCE:", "").toLowerCase();
+      const pairUpper = pair.toUpperCase();
+      feedBadgeText = "Connecting Binance Free API...";
+      renderAll();
 
-    function toast(msg) {
-      const el = document.getElementById("toastEl");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 2400);
-    }
-
-    function showChartEntryBadge(side, sym, entryPx, timeStr) {
-      const el = document.getElementById("chartEntryToast");
-      el.className = `chart-entry-toast show ${side === "BUY" ? "buy" : "sell"}`;
-      el.textContent = `● Trade Taken Here: ${side} ${sym} @ ${fmtPx(sym, entryPx)} (${timeStr})`;
-      clearTimeout(el._t);
-      el._t = setTimeout(() => {
-        el.classList.remove("show");
-      }, 4500);
-    }
-
-    function ensureSymbolPrice(sym) {
-      if (livePrices[sym] == null) livePrices[sym] = sym.startsWith("FX:") ? 1.1000 : 1000;
-      return livePrices[sym];
-    }
-
-    function connectPriceStream() {
-      if (priceWs) { try { priceWs.close(); } catch (e) {} priceWs = null; }
       try {
-        priceWs = new WebSocket("wss://stream.binance.com:9443/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker/solusdt@miniTicker");
-        priceWs.onmessage = ev => {
+        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(pairUpper)}&interval=1m&limit=50`);
+        if (res.ok) {
+          const klines = await res.json();
+          if (Array.isArray(klines) && klines.length > 0) {
+            candlesBySym[sym] = klines.map(k => ({
+              open: parseFloat(k[1]),
+              high: parseFloat(k[2]),
+              low: parseFloat(k[3]),
+              close: parseFloat(k[4]),
+              marker: null
+            }));
+            livePrices[sym] = candlesBySym[sym][candlesBySym[sym].length - 1].close;
+          }
+        }
+      } catch (e) {}
+
+      // Connect live 1m kline WebSocket (100% free, no API key needed)
+      try {
+        activeWs = new WebSocket(`wss://stream.binance.com:9443/ws/${pair}@kline_1m`);
+        activeWs.onopen = () => {
+          feedBadgeText = "Binance Real-Time Live (Free)";
+          renderAll();
+        };
+        activeWs.onmessage = (ev) => {
           const msg = JSON.parse(ev.data);
-          if (!msg.data || !msg.data.s || !msg.data.c) return;
-          livePrices["BINANCE:" + msg.data.s] = parseFloat(msg.data.c);
-          evaluatePositionsAndAlerts();
-          renderExecutionUI();
+          if (!msg.k) return;
+          const k = msg.k;
+          const candle = {
+            open: parseFloat(k.o),
+            high: parseFloat(k.h),
+            low: parseFloat(k.l),
+            close: parseFloat(k.c),
+            marker: null
+          };
+          livePrices[sym] = candle.close;
+          const arr = ensureCandles(sym);
+          if (k.x) {
+            arr.push(candle);
+            if (arr.length > 60) arr.shift();
+          } else if (arr.length > 0) {
+            candle.marker = arr[arr.length - 1].marker;
+            arr[arr.length - 1] = candle;
+          }
+          evaluatePositions();
+          renderAll();
+        };
+        activeWs.onerror = () => {
+          feedBadgeText = "Binance REST / Fallback";
+          renderAll();
         };
       } catch (e) {}
     }
 
+    // 2. FREE YAHOO FINANCE REAL/DELAYED DATA FOR INDIAN INDICES, STOCKS & FOREX
+    async function loadYahooFreeReal(sym) {
+      closeActiveSocket();
+      const yTicker = YAHOO_MAP[sym] || (sym.startsWith("NSE:") ? sym.replace("NSE:", "") + ".NS" : sym.startsWith("BSE:") ? sym.replace("BSE:", "") + ".BO" : sym);
+      feedBadgeText = "Fetching Free Market Data...";
+      renderAll();
+
+      const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yTicker)}?interval=5m&range=1d`;
+      const endpoints = [
+        targetUrl,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const result = data?.chart?.result?.[0];
+          const quote = result?.indicators?.quote?.[0];
+          const metaPrice = result?.meta?.regularMarketPrice;
+
+          if (quote && Array.isArray(quote.close)) {
+            const built = [];
+            for (let i = 0; i < quote.close.length; i++) {
+              const c = quote.close[i];
+              if (c == null) continue;
+              const o = quote.open?.[i] ?? c;
+              const h = quote.high?.[i] ?? Math.max(o, c);
+              const l = quote.low?.[i] ?? Math.min(o, c);
+              built.push({ open: +o.toFixed(2), high: +h.toFixed(2), low: +l.toFixed(2), close: +c.toFixed(2), marker: null });
+            }
+            if (built.length > 0) {
+              candlesBySym[sym] = built.slice(-55);
+              livePrices[sym] = metaPrice ? +Number(metaPrice).toFixed(4) : built[built.length - 1].close;
+              feedBadgeText = "Free Real Market Data (Delayed ~15m)";
+              evaluatePositions();
+              renderAll();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // If browser blocks public relay, show clear status and baseline candle without hanging
+      ensureCandles(sym);
+      feedBadgeText = "Reference Price (Public Relay Blocked)";
+      renderAll();
+    }
+
+    function loadActiveSymbolFeed() {
+      const sym = state.symbol;
+      if (sym.startsWith("BINANCE:")) {
+        loadBinanceFreeReal(sym);
+      } else {
+        loadYahooFreeReal(sym);
+      }
+    }
+
+    // Periodic refresh every 20s for non-WebSocket symbols
     setInterval(() => {
-      const tracked = new Set([state.symbol, ...state.openPositions.map(p => p.symbol), ...state.alerts.map(a => a.symbol)]);
-      tracked.forEach(sym => {
-        if (sym.startsWith("BINANCE:")) return;
-        const cur = ensureSymbolPrice(sym);
-        livePrices[sym] = Math.max(0.0001, cur + (Math.random() - 0.498) * cur * 0.0008);
-      });
-      evaluatePositionsAndAlerts();
-      renderExecutionUI();
-    }, 1000);
+      if (!state.symbol.startsWith("BINANCE:")) {
+        loadYahooFreeReal(state.symbol);
+      }
+    }, 20000);
 
     function calcPositionPnl(pos) {
-      const ltp = ensureSymbolPrice(pos.symbol);
+      const ltp = ensurePrice(pos.symbol);
       const pctMove = pos.side === "BUY" ? (ltp - pos.entry) / pos.entry : (pos.entry - ltp) / pos.entry;
       return pos.margin * pos.leverage * pctMove;
     }
 
-    function evaluatePositionsAndAlerts() {
+    function evaluatePositions() {
       let changed = false;
       for (let i = state.openPositions.length - 1; i >= 0; i--) {
         const pos = state.openPositions[i];
-        const ltp = ensureSymbolPrice(pos.symbol);
+        const ltp = ensurePrice(pos.symbol);
         const pnl = calcPositionPnl(pos);
         const hitSL = pos.sl && ((pos.side === "BUY" && ltp <= pos.sl) || (pos.side === "SELL" && ltp >= pos.sl));
         const hitTP = pos.tp && ((pos.side === "BUY" && ltp >= pos.tp) || (pos.side === "SELL" && ltp <= pos.tp));
@@ -981,15 +1056,6 @@
           changed = true;
         }
       }
-      state.alerts.forEach(a => {
-        if (a.triggered) return;
-        const ltp = ensureSymbolPrice(a.symbol);
-        if ((a.dir === "above" && ltp >= a.price) || (a.dir === "below" && ltp <= a.price)) {
-          a.triggered = true;
-          changed = true;
-          toast(`Alert: ${a.symbol} reached ${fmtPx(a.symbol, ltp)}`);
-        }
-      });
       if (changed) save();
     }
 
@@ -998,18 +1064,12 @@
       const leverage = parseInt(document.getElementById("tradeLev").value, 10) || 1;
       const sl = parseFloat(document.getElementById("tradeSL").value) || null;
       const tp = parseFloat(document.getElementById("tradeTP").value) || null;
-      if (!margin || margin <= 0) return toast("Enter a valid margin amount.");
-      if (margin > state.cash) return toast("Insufficient demo balance!");
+      if (!margin || margin <= 0) return toast("Enter valid margin.");
+      if (margin > state.cash) return toast("Insufficient demo balance.");
 
-      const entry = ensureSymbolPrice(state.symbol);
-      if (sl && ((side === "BUY" && sl >= entry) || (side === "SELL" && sl <= entry))) {
-        return toast("Stop Loss is on the wrong side of entry price.");
-      }
-      if (tp && ((side === "BUY" && tp <= entry) || (side === "SELL" && tp >= entry))) {
-        return toast("Take Profit is on the wrong side of entry price.");
-      }
-
+      const entry = ensurePrice(state.symbol);
       const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
       state.cash -= margin;
       state.openPositions.unshift({
         id: Date.now() + "_" + Math.random().toString(16).slice(2, 6),
@@ -1017,26 +1077,29 @@
       });
 
       state.tradeMarkers.unshift({
-        id: "m_" + Date.now() + "_" + Math.random().toString(16).slice(2, 5),
+        id: "m_" + Date.now(),
         symbol: state.symbol,
         side,
         entry,
-        leverage,
         time: timeStr
       });
-      if (state.tradeMarkers.length > 25) state.tradeMarkers.pop();
+      if (state.tradeMarkers.length > 20) state.tradeMarkers.pop();
+
+      const arr = ensureCandles(state.symbol);
+      if (arr.length > 0) {
+        arr[arr.length - 1].marker = { side, price: entry, label: `${side} @ ${fmtPx(state.symbol, entry)}` };
+      }
 
       save();
-      renderExecutionUI();
-      showChartEntryBadge(side, state.symbol, entry, timeStr);
-      toast(`${side} opened @ ${fmtPx(state.symbol, entry)} • Marker shown on screen`);
+      renderAll();
+      toast(`Trade taken: ${side} ${state.symbol} @ ${fmtPx(state.symbol, entry)}`);
     }
 
     function closePosition(id, exitOverride, reasonLabel, silent) {
       const idx = state.openPositions.findIndex(p => p.id === id);
       if (idx === -1) return;
       const pos = state.openPositions[idx];
-      const exitPx = exitOverride ?? ensureSymbolPrice(pos.symbol);
+      const exitPx = exitOverride ?? ensurePrice(pos.symbol);
       const pctMove = pos.side === "BUY" ? (exitPx - pos.entry) / pos.entry : (pos.entry - exitPx) / pos.entry;
       const realized = Math.max(-pos.margin, pos.margin * pos.leverage * pctMove);
 
@@ -1049,58 +1112,167 @@
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       });
       save();
-      renderExecutionUI();
+      renderAll();
       if (!silent) toast(`Closed ${pos.symbol}: ${realized >= 0 ? "+" : ""}${fmtMoney(realized)}`);
     }
 
-    function renderOptionChainSnapshot() {
+    function drawFastChart() {
+      const canvas = document.getElementById("fastChartCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = Math.floor(rect.width);
+        canvas.height = Math.floor(rect.height);
+      }
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const arr = ensureCandles(state.symbol);
+      if (!arr.length) return;
+
+      const lows = arr.map(c => c.low);
+      const highs = arr.map(c => c.high);
+      let minP = Math.min(...lows);
+      let maxP = Math.max(...highs);
+      if (minP === maxP) { minP -= Math.max(1, minP * 0.002); maxP += Math.max(1, maxP * 0.002); }
+
+      const padL = 68;
+      const padR = 16;
+      const padT = 18;
+      const padB = 20;
+      const plotW = Math.max(10, w - padL - padR);
+      const plotH = Math.max(10, h - padT - padB);
+
+      const toX = (i) => padL + ((i + 0.5) / arr.length) * plotW;
+      const toY = (p) => padT + (1 - (p - minP) / (maxP - minP)) * plotH;
+
+      const isDark = state.theme === "dark";
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.1)";
+      ctx.fillStyle = isDark ? "#94a3b8" : "#475569";
+      ctx.font = "11px sans-serif";
+
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        const val = maxP - (g / 4) * (maxP - minP);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillText(fmtPx(state.symbol, val), 6, y + 4);
+      }
+
+      if (state.chartMode === "line" || arr.length === 1) {
+        ctx.strokeStyle = "#3b82f6";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        arr.forEach((c, i) => {
+          const x = toX(i);
+          const y = toY(c.close);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      } else {
+        const candleW = Math.max(3, Math.min(12, (plotW / arr.length) * 0.62));
+        arr.forEach((c, i) => {
+          const x = toX(i);
+          const yOpen = toY(c.open);
+          const yClose = toY(c.close);
+          const yHigh = toY(c.high);
+          const yLow = toY(c.low);
+          const bull = c.close >= c.open;
+          const color = bull ? "#10b981" : "#ef4444";
+
+          ctx.strokeStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(x, yHigh);
+          ctx.lineTo(x, yLow);
+          ctx.stroke();
+
+          ctx.fillStyle = color;
+          const topY = Math.min(yOpen, yClose);
+          const bodyH = Math.max(2, Math.abs(yClose - yOpen));
+          ctx.fillRect(x - candleW / 2, topY, candleW, bodyH);
+        });
+      }
+
+      // Draw "Trade Taken Here" marker on the chart
+      arr.forEach((c, i) => {
+        if (!c.marker) return;
+        const x = toX(i);
+        const y = toY(c.marker.price);
+        const isBuy = c.marker.side === "BUY";
+
+        ctx.fillStyle = isBuy ? "#10b981" : "#ef4444";
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        const label = c.marker.label;
+        ctx.font = "bold 10.5px sans-serif";
+        const boxW = ctx.measureText(label).width + 10;
+        const bx = Math.min(w - padR - boxW, Math.max(padL, x - boxW / 2));
+        const by = isBuy ? Math.min(h - padB - 18, y + 8) : Math.max(padT + 2, y - 22);
+
+        ctx.fillStyle = isBuy ? "#064e3b" : "#7f1d1d";
+        ctx.fillRect(bx, by, boxW, 16);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(label, bx + 5, by + 11.5);
+      });
+    }
+
+    function renderOptionChain() {
       const tbody = document.getElementById("optionChainBody");
-      if (!tbody) return;
-      const spot = ensureSymbolPrice(state.symbol);
-      const step = spot > 10000 ? 100 : spot > 1000 ? 50 : 5;
+      document.getElementById("ocSymbolLabel").textContent = state.symbol;
+
+      const spot = ensurePrice(state.symbol);
+      const step = spot > 30000 ? 100 : spot > 5000 ? 50 : spot > 500 ? 10 : 1;
       const atm = Math.round(spot / step) * step;
-      let html = "";
+
+      let rows = "";
       for (let i = -2; i <= 2; i++) {
         const strike = atm + i * step;
-        const cePx = Math.max(1, Math.max(0, spot - strike) + (step * 0.45 - Math.abs(i) * (step * 0.07))).toFixed(2);
-        const pePx = Math.max(1, Math.max(0, strike - spot) + (step * 0.45 - Math.abs(i) * (step * 0.07))).toFixed(2);
-        const ceOI = ((3 - Math.abs(i)) * 340 + 120) + "K";
-        const peOI = ((3 - Math.abs(i)) * 310 + 140) + "K";
-        html += `
+        const ceIntrinsic = Math.max(0, spot - strike);
+        const peIntrinsic = Math.max(0, strike - spot);
+        const timePrem = Math.max(0.5, step * 0.35 - Math.abs(i) * (step * 0.05));
+        const ceEst = (ceIntrinsic + timePrem).toFixed(2);
+        const peEst = (peIntrinsic + timePrem).toFixed(2);
+        const tag = i === 0 ? "ATM" : i < 0 ? "CE ITM" : "PE ITM";
+        rows += `
           <tr>
-            <td style="color:var(--muted);">${ceOI}</td>
-            <td><button class="oc-btn" onclick="quickPickPrice(${cePx}, 'CE ${strike}')">${cePx}</button></td>
+            <td style="color:var(--muted);">${i === 0 ? "★" : "•"}</td>
+            <td>${ceEst}</td>
             <td><strong style="color:var(--strong);">${strike}</strong></td>
-            <td><button class="oc-btn" onclick="quickPickPrice(${pePx}, 'PE ${strike}')">${pePx}</button></td>
-            <td style="color:var(--muted);">${peOI}</td>
+            <td>${peEst}</td>
+            <td style="color:var(--muted);">${tag}</td>
           </tr>
         `;
       }
-      tbody.innerHTML = html;
+      tbody.innerHTML = rows;
     }
 
-    window.quickPickPrice = function (px, label) {
-      document.getElementById("tradeSL").value = "";
-      document.getElementById("tradeTP").value = "";
-      toast(`Selected ${label} reference price: ${px} (adjust SL/TP as needed)`);
-    };
-
-    function renderExecutionUI() {
-      const curLtp = ensureSymbolPrice(state.symbol);
+    function renderAll() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("symInput").value = state.symbol;
+      document.getElementById("chartTitleSym").textContent = state.symbol;
       document.getElementById("activeSymLabel").textContent = state.symbol;
-      document.getElementById("liveTickLabel").textContent = fmtPx(state.symbol, curLtp);
 
-      // Render trade markers on screen for active symbol (or all recent if none for symbol)
+      const ltp = ensurePrice(state.symbol);
+      const ltpStr = fmtPx(state.symbol, ltp);
+      document.getElementById("chartTopLtp").textContent = ltpStr;
+      document.getElementById("liveTickLabel").textContent = ltpStr;
+      document.getElementById("feedStatusBadge").textContent = feedBadgeText;
+
       const symMarkers = state.tradeMarkers.filter(m => m.symbol === state.symbol).slice(0, 6);
-      const markersListEl = document.getElementById("tradeMarkersList");
-      if (symMarkers.length > 0) {
-        markersListEl.innerHTML = symMarkers.map(m =>
-          `<span class="marker-badge ${m.side === "BUY" ? "buy" : "sell"}">
-            ${m.side === "BUY" ? "▲" : "▼"} ${m.side} @ ${fmtPx(m.symbol, m.entry)} (${m.time})
-          </span>`
+      const listEl = document.getElementById("tradeMarkersList");
+      if (symMarkers.length) {
+        listEl.innerHTML = symMarkers.map(m =>
+          `<span class="marker-badge ${m.side === "BUY" ? "buy" : "sell"}">${m.side === "BUY" ? "▲" : "▼"} ${m.side} @ ${fmtPx(m.symbol, m.entry)} (${m.time})</span>`
         ).join("");
       } else {
-        markersListEl.innerHTML = `<span style="color:var(--muted);">No trade placed yet for ${state.symbol}</span>`;
+        listEl.innerHTML = `<span style="color:var(--muted);">No trade placed yet for ${state.symbol}</span>`;
       }
 
       let usedMargin = 0, totalUnrealized = 0;
@@ -1121,9 +1293,7 @@
 
       document.getElementById("openPosCount").textContent = state.openPositions.length;
       document.getElementById("openPositionsBox").innerHTML = state.openPositions.map(p => {
-        const ltp = ensureSymbolPrice(p.symbol);
         const pnl = calcPositionPnl(p);
-        const pnlPct = ((pnl / p.margin) * 100).toFixed(1);
         return `
           <div class="pos-card">
             <div class="card-top">
@@ -1132,36 +1302,19 @@
             </div>
             <div class="card-top" style="color:var(--muted);">
               <span>Entry: ${fmtPx(p.symbol, p.entry)}</span>
-              <span>LTP: ${fmtPx(p.symbol, ltp)}</span>
+              <span class="${pnl >= 0 ? "pos" : "neg"}">${pnl >= 0 ? "+" : ""}${fmtMoney(pnl)}</span>
             </div>
-            <div class="card-top" style="color:var(--muted);">
-              <span>Margin: ${fmtMoney(p.margin)}</span>
-              <span class="${pnl >= 0 ? "pos" : "neg"}">${pnl >= 0 ? "+" : ""}${fmtMoney(pnl)} (${pnl >= 0 ? "+" : ""}${pnlPct}%)</span>
-            </div>
-            <div style="color:var(--muted); font-size:10px;">SL: ${p.sl ? fmtPx(p.symbol, p.sl) : "None"} | TP: ${p.tp ? fmtPx(p.symbol, p.tp) : "None"}</div>
           </div>
         `;
       }).join("") || `<span style="color:var(--muted); font-size:11px;">No open positions.</span>`;
 
-      renderOptionChainSnapshot();
-
-      document.getElementById("alertListBox").innerHTML = state.alerts.map((a, i) =>
-        `<div class="pos-card" style="flex-direction:row; justify-content:space-between; align-items:center;">
-          <span>${a.symbol} (${a.dir} <strong>${a.price}</strong>) ${a.triggered ? "✅" : ""}</span>
-          <button class="btn-ghost" style="padding:2px 6px;" onclick="delAlert(${i})">✕</button>
-        </div>`
-      ).join("") || `<span style="color:var(--muted);">No alerts set</span>`;
-
-      document.getElementById("tradeLogBox").innerHTML = state.closedTrades.slice(0, 25).map(t =>
+      document.getElementById("tradeLogBox").innerHTML = state.closedTrades.slice(0, 20).map(t =>
         `<div class="pos-card">
           <div class="card-top">
-            <span><strong style="color:${t.side === "BUY" ? "var(--buy)" : "var(--sell)"}">${t.side}</strong> ${t.symbol}</span>
+            <span><strong>${t.side}</strong> ${t.symbol}</span>
             <span class="${t.pnl >= 0 ? "pos" : "neg"}">${t.pnl >= 0 ? "+" : ""}${fmtMoney(t.pnl)}</span>
           </div>
-          <div class="card-top" style="color:var(--muted); font-size:10px;">
-            <span>${fmtPx(t.symbol, t.entry)} → ${fmtPx(t.symbol, t.exit)}</span>
-            <span>${t.status} • ${t.time}</span>
-          </div>
+          <div style="color:var(--muted); font-size:10px;">${fmtPx(t.symbol, t.entry)} → ${fmtPx(t.symbol, t.exit)} • ${t.status}</div>
         </div>`
       ).join("") || `<span style="color:var(--muted); font-size:11px;">No closed trades yet</span>`;
 
@@ -1173,18 +1326,10 @@
       const repNet = document.getElementById("repNetPnl");
       repNet.textContent = `${state.realizedPnl >= 0 ? "+" : ""}${fmtMoney(state.realizedPnl)}`;
       repNet.className = state.realizedPnl >= 0 ? "pos" : "neg";
-      document.getElementById("repBal").textContent = fmtMoney(state.cash);
 
-      document.getElementById("bugHistoryBox").innerHTML = state.bugReports.slice(0, 5).map(b =>
-        `<div class="panel-card">
-          <div class="card-top"><strong>[${b.cat}]</strong><span style="color:var(--muted); font-size:10px;">${b.time}</span></div>
-          <div>${b.desc}</div>
-          ${b.contact ? `<div style="color:var(--muted); font-size:10.5px;">Reply to: ${b.contact}</div>` : ""}
-        </div>`
-      ).join("");
+      drawFastChart();
+      renderOptionChain();
     }
-
-    function delAlert(i) { state.alerts.splice(i, 1); save(); renderExecutionUI(); }
 
     function syncControls() {
       const currStr = `${state.currency.code}|${state.currency.sym}|${state.currency.rate}`;
@@ -1196,42 +1341,12 @@
       updateGateVisibility();
     }
 
-    function renderChart() {
-      document.getElementById("symInput").value = state.symbol;
-      document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("tv_widget_mount").innerHTML = "";
-      ensureSymbolPrice(state.symbol);
-
-      if (typeof TradingView === "undefined") {
-        document.getElementById("tv_widget_mount").innerHTML =
-          `<div style="padding:20px; color:var(--muted);">TradingView widget could not load. Check internet connection and refresh.</div>`;
-        return;
-      }
-
-      new TradingView.widget({
-        autosize: true,
-        symbol: state.symbol,
-        interval: state.interval,
-        timezone: "Asia/Kolkata",
-        theme: state.theme,
-        style: "1",
-        locale: "en",
-        enable_publishing: false,
-        allow_symbol_change: true,
-        hide_side_toolbar: false,
-        container_id: "tv_widget_mount"
-      });
-      save();
-      renderExecutionUI();
-    }
-
     function applyCurrency(val) {
       const [code, sym, rate] = val.split("|");
       state.currency = { code, sym, rate: parseFloat(rate) };
       save();
       syncControls();
-      renderExecutionUI();
-      toast(`Currency set to ${code}`);
+      renderAll();
     }
 
     function openHubTab(paneId) {
@@ -1240,12 +1355,10 @@
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === paneId));
     }
 
-    // Gate & Main Bindings
     document.getElementById("continueMemberBtn").addEventListener("click", () => {
       state.unlocked = true;
       save();
       updateGateVisibility();
-      toast(`Entered as ${state.plan}`);
     });
 
     document.getElementById("reopenGateBtn").addEventListener("click", () => {
@@ -1256,19 +1369,26 @@
     });
 
     document.getElementById("loadSymBtn").addEventListener("click", () => {
-      const val = (document.getElementById("symInput").value || "").trim().toUpperCase();
-      if (val) { state.symbol = val; renderChart(); }
+      const v = (document.getElementById("symInput").value || "").trim().toUpperCase();
+      if (v) { state.symbol = v; save(); loadActiveSymbolFeed(); }
     });
     document.getElementById("symInput").addEventListener("keydown", e => {
       if (e.key === "Enter") document.getElementById("loadSymBtn").click();
     });
     document.getElementById("presetSel").addEventListener("change", e => {
-      if (e.target.value) { state.symbol = e.target.value; renderChart(); }
+      if (e.target.value) { state.symbol = e.target.value; save(); loadActiveSymbolFeed(); }
     });
 
     document.getElementById("currencySel").addEventListener("change", e => applyCurrency(e.target.value));
     document.getElementById("modalCurrSel").addEventListener("change", e => applyCurrency(e.target.value));
-    document.getElementById("modalThemeSel").addEventListener("change", e => { state.theme = e.target.value; renderChart(); });
+    document.getElementById("modalThemeSel").addEventListener("change", e => { state.theme = e.target.value; save(); renderAll(); });
+
+    document.getElementById("toggleChartModeBtn").addEventListener("click", () => {
+      state.chartMode = state.chartMode === "candle" ? "line" : "candle";
+      save();
+      drawFastChart();
+    });
+    document.getElementById("refreshDataBtn").addEventListener("click", loadActiveSymbolFeed);
 
     document.getElementById("fsBtn").addEventListener("click", () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -1279,30 +1399,20 @@
       const g = document.getElementById("workspaceGrid");
       g.classList.toggle("has-panel");
       e.target.classList.toggle("active", g.classList.contains("has-panel"));
+      setTimeout(drawFastChart, 40);
     });
 
     document.getElementById("proInfoBtn").addEventListener("click", () => openHubTab("paneMember"));
     document.getElementById("loginBtn").addEventListener("click", () => {
       const nm = prompt("Enter Trader Name:", state.traderName);
-      if (nm && nm.trim()) { state.traderName = nm.trim(); save(); syncControls(); renderExecutionUI(); }
+      if (nm && nm.trim()) { state.traderName = nm.trim(); save(); syncControls(); renderAll(); }
     });
 
     document.getElementById("buyOrderBtn").addEventListener("click", () => openPosition("BUY"));
     document.getElementById("sellOrderBtn").addEventListener("click", () => openPosition("SELL"));
     document.getElementById("closeAllBtn").addEventListener("click", () => {
       [...state.openPositions].forEach(p => closePosition(p.id, null, "CLOSE ALL", true));
-      toast("All open positions closed");
-    });
-
-    document.getElementById("saveAlertBtn").addEventListener("click", () => {
-      const p = parseFloat(document.getElementById("alertPriceInp").value);
-      if (!p) return;
-      const cur = ensureSymbolPrice(state.symbol);
-      state.alerts.unshift({ symbol: state.symbol, price: p, dir: p >= cur ? "above" : "below", triggered: false });
-      document.getElementById("alertPriceInp").value = "";
-      save();
-      renderExecutionUI();
-      toast("Price alert added");
+      toast("All positions closed");
     });
 
     function resetAllData() {
@@ -1312,8 +1422,8 @@
       state.cash = 10000;
       state.realizedPnl = 0;
       save();
-      renderExecutionUI();
-      toast("Demo wallet reset to $10,000 base");
+      renderAll();
+      toast("Demo wallet reset");
     }
     document.getElementById("resetLogBtn").addEventListener("click", resetAllData);
     document.getElementById("modalResetBalBtn").addEventListener("click", resetAllData);
@@ -1337,38 +1447,13 @@
       URL.revokeObjectURL(url);
     });
 
-    function buildFormattedBugText() {
-      const cat = document.getElementById("bugCategory").value;
-      const contact = document.getElementById("bugUserContact").value.trim();
-      const desc = document.getElementById("bugDesc").value.trim();
-      return `[Apex Desk ${cat}] Symbol: ${state.symbol} | Plan: ${state.plan} | Contact: ${contact || "N/A"} | Details: ${desc}`;
-    }
-
-    document.getElementById("bugReportForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const cat = document.getElementById("bugCategory").value;
-      const contact = document.getElementById("bugUserContact").value.trim();
-      const desc = document.getElementById("bugDesc").value.trim();
-      if (!desc) return;
-      state.bugReports.unshift({
-        cat, contact, desc,
-        time: new Date().toLocaleString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      save();
-      document.getElementById("bugDesc").value = "";
-      document.getElementById("bugStatusMsg").textContent = "Bug / message logged. Use Copy Formatted Message to send directly.";
-      renderExecutionUI();
-    });
-
-    document.getElementById("copyBugTextBtn").addEventListener("click", () => {
-      const txt = buildFormattedBugText();
-      navigator.clipboard?.writeText(txt).then(() => toast("Formatted message copied!")).catch(() => toast("Copy manually from input"));
-    });
+    window.addEventListener("resize", drawFastChart);
 
     load();
     syncControls();
-    connectPriceStream();
-    renderChart();
+    ensureCandles(state.symbol);
+    renderAll();
+    loadActiveSymbolFeed();
   </script>
 </body>
 </html>
